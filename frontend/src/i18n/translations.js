@@ -1,9 +1,11 @@
+import { localReplayTranslations } from './localReplayTranslations.js';
 import { captureTranslations } from './captureTranslations.js';
 import { teamTranslations } from './teamTranslations.js';
 export const translations = {
   en: {
     ...teamTranslations.en,
     ...captureTranslations.en,
+    ...localReplayTranslations.en,
     settings: 'Settings', language: 'Language', close: 'Close', korean: '한국어', english: 'English',
     matchLibrary: 'Match library', roundReplay: 'Round replay', matchOverview: 'Match overview', postGameReview: 'Post-game review', mockData: 'MOCK DATA', mockReplay: 'MOCK REPLAY',
     riotApiMode: 'RIOT API MODE', demoData: 'DEMO DATA', independentPrototype: 'Independent prototype',
@@ -20,7 +22,7 @@ export const translations = {
     noRecentMatches: 'No recent TFT matches found. Check the selected region.', searchPrompt: 'Enter a Riot ID and Tagline to load up to 10 recent matches.',
     partialMatches: 'Some matches could not be loaded.', realMatchesFootnote: 'Final match results: Riot Games API. Board positions and round replay are not provided by this integration.',
     demoMatchesFootnote: 'All five demo matches and their replay snapshots are fictional.',
-    yourRiotId: 'YOUR RIOT ID', findTftMatches: 'Find your TFT matches.', dataSource: 'Data source', gameName: 'Game Name', tagline: 'Tagline',
+    detectRiotAccount: 'Detect Riot account', yourRiotId: 'YOUR RIOT ID', findTftMatches: 'Find your TFT matches.', dataSource: 'Data source', gameName: 'Game Name', tagline: 'Tagline',
     matchRegion: 'Match region', americas: 'Americas', europe: 'Europe', searchMatches: 'Search matches',
     backendOffline: 'Backend OFFLINE · Demo data remains available.', demoModeHint: 'Showing five fictional matches. This mode does not call the Riot API.',
     matchDetail: 'Match Detail', level: 'Level', stage: 'Stage', round: 'Round', roundUnavailable: 'Round unavailable',
@@ -58,7 +60,7 @@ export const translations = {
     snapshotPlayback: 'SNAPSHOT PLAYBACK · 1.5s / ROUND', previousRound: 'Previous Round', nextRound: 'Next Round', pause: 'Pause', play: 'Play', playAgain: 'Play again',
     replayStarted: 'Replay started', addedToBoard: '{champion} added to board', upgradedTo: '{champion} upgraded to {stars}',
     equippedTo: '{item} equipped to {champion}', removedFromBoard: '{champion} removed from board', reachedLevel: 'Player reached Level {level}', hpChange: 'HP {before} → {after}',
-    riotNoPermission: 'Riot API access is unavailable. Please try again later.', riotNotFound: 'Player or match not found. Check the Riot ID, Tagline, and region.',
+    riotKeyRejected: 'Riot rejected the API key. Check or renew the server key.', riotKeyMissing: 'Configure RIOT_API_KEY on the server to search.', riotReplayUnavailable: 'Replay unavailable. No matching local recording.', riotNoPermission: 'Riot API access is unavailable. Please try again later.', riotNotFound: 'Player or match not found. Check the Riot ID, Tagline, and region.',
     riotRateLimit: 'Riot API rate limit reached. Try again in {seconds} seconds.', riotTimeout: 'Riot server timed out. Please try again later.',
     backendConnection: 'Check the Backend server connection.', riotServerError: 'The Riot server encountered a temporary error. Please try again later.',
     requestError: 'The request could not be completed. Check your input and region.', invalidMatchList: 'The match list response is invalid.',
@@ -72,6 +74,7 @@ export const translations = {
   ko: {
     ...teamTranslations.ko,
     ...captureTranslations.ko,
+    ...localReplayTranslations.ko,
     settings: '설정', language: '언어', close: '닫기', korean: '한국어', english: 'English',
     matchLibrary: '경기 목록', roundReplay: '라운드 복기', matchOverview: '경기 개요', postGameReview: '경기 종료 후 복기', mockData: '가상 데이터 (MOCK)', mockReplay: '가상 복기 (MOCK)',
     riotApiMode: 'RIOT API 모드', demoData: '데모 데이터', independentPrototype: '독립 프로토타입',
@@ -81,14 +84,14 @@ export const translations = {
     heroSubtitle: 'TFT 경기를 라운드별로 돌아보세요.',
     heroDescription: '실제 게임 화면을 로컬에 기록하고 라운드별로 복기하세요. Riot 최종 결과와 MOCK 예시도 별도로 볼 수 있습니다.',
     reviewLatest: '최근 경기 보기', findMatches: '내 경기 찾기', heroArtCaption: '되감고, 돌아보고, 다시 배우세요.', illustration: '일러스트', demoBoard: '데모 보드',
-    matchesInLibrary: '목록의 경기', riotMatches: 'Riot 경기', demoMatches: '데모 경기', avgPlacement: '평균 순위',
+    matchesInLibrary: '목록의 경기', riotMatches: 'Riot 경기', demoMatches: '데모 경기', avgPlacement: '평균 등수',
     loadedMatches: '불러온 경기', top4Rate: 'TOP 4 비율', officialFinalResults: 'Riot 공식 최종 경기 결과입니다.', localFictionalData: '로컬 가상 경기 데이터입니다.',
     replayRemainsMock: '라운드 복기는 가상 데모입니다.', yourMatchLibrary: '내 경기 목록', player: '플레이어', recentMatches: '최근 경기',
     newestFirst: '최신순', loadingMatches: 'TFT 경기를 불러오는 중…', loadingDetail: '계정, 경기 기록, 정적 이미지를 조회하고 있습니다.',
     noRecentMatches: '최근 TFT 경기가 없습니다. 선택한 지역을 확인하세요.', searchPrompt: 'Riot ID와 태그를 입력해 최근 경기 최대 10개를 불러오세요.',
     partialMatches: '일부 경기를 불러오지 못했습니다.', realMatchesFootnote: '최종 경기 결과는 Riot Games API에서 가져옵니다. 보드 위치와 라운드 기록은 제공되지 않습니다.',
     demoMatchesFootnote: '데모 경기 5개와 모든 라운드 스냅샷은 가상 데이터입니다.',
-    yourRiotId: 'RIOT ID', findTftMatches: 'TFT 경기 찾기', dataSource: '데이터 출처', gameName: '게임 이름', tagline: '태그',
+    detectRiotAccount: 'Riot 계정 자동 인식', yourRiotId: 'RIOT ID', findTftMatches: 'TFT 경기 찾기', dataSource: '데이터 출처', gameName: '게임 이름', tagline: '태그',
     matchRegion: '경기 지역', americas: '아메리카', europe: '유럽', searchMatches: '경기 검색',
     backendOffline: '백엔드 연결 끊김 · 데모 데이터는 계속 사용할 수 있습니다.', demoModeHint: '가상 경기 5개를 표시합니다. 이 모드에서는 Riot API를 호출하지 않습니다.',
     matchDetail: '경기 상세', level: '레벨', stage: '스테이지', round: '라운드', roundUnavailable: '라운드 정보 없음',
@@ -126,7 +129,7 @@ export const translations = {
     snapshotPlayback: '스냅샷 재생 · 라운드당 1.5초', previousRound: '이전 라운드', nextRound: '다음 라운드', pause: '일시정지', play: '재생', playAgain: '다시 재생',
     replayStarted: '복기 시작', addedToBoard: '{champion} 보드에 배치', upgradedTo: '{champion} {stars}로 승급',
     equippedTo: '{champion}에게 {item} 장착', removedFromBoard: '{champion} 보드에서 제거', reachedLevel: '플레이어 레벨 {level} 달성', hpChange: '체력 {before} → {after}',
-    riotNoPermission: 'Riot API 연결 권한이 없습니다. 잠시 후 다시 시도하세요.', riotNotFound: '사용자 또는 경기를 찾을 수 없습니다. Riot ID, 태그와 지역을 확인하세요.',
+    riotKeyRejected: 'Riot이 API 키를 거부했습니다. 서버 키를 확인하거나 갱신하세요.', riotKeyMissing: '검색하려면 서버에 RIOT_API_KEY를 설정하세요.', riotReplayUnavailable: '일치하는 로컬 녹화가 없어 복기할 수 없습니다.', riotNoPermission: 'Riot API 연결 권한이 없습니다. 잠시 후 다시 시도하세요.', riotNotFound: '사용자 또는 경기를 찾을 수 없습니다. Riot ID, 태그와 지역을 확인하세요.',
     riotRateLimit: 'Riot API 요청 한도에 도달했습니다. {seconds}초 후 다시 시도하세요.', riotTimeout: 'Riot 서버 응답 시간이 초과되었습니다. 잠시 후 다시 시도하세요.',
     backendConnection: '백엔드 서버 연결을 확인하세요.', riotServerError: 'Riot 서버에 일시적인 오류가 발생했습니다. 잠시 후 다시 시도하세요.',
     requestError: '요청을 처리할 수 없습니다. 입력 정보와 지역을 확인하세요.', invalidMatchList: '경기 목록 응답 형식이 올바르지 않습니다.',

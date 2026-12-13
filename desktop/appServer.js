@@ -1,5 +1,5 @@
 import { createServer } from 'node:http';
-import { createReadStream, existsSync, statSync } from 'node:fs';
+import { createReadStream, existsSync, readFileSync, statSync } from 'node:fs';
 import { extname, resolve, sep } from 'node:path';
 
 const mime = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json' };
@@ -7,6 +7,7 @@ const mime = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.
 export function startAppServer({ root, port = 4173 } = {}) {
   const dist = resolve(root, 'dist');
   const server = createServer((req, res) => {
+    if (req.url.startsWith('/api/')) return res.writeHead(404).end();
     if (!['GET', 'HEAD'].includes(req.method)) return res.writeHead(405).end();
     let pathname;
     try { pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname); }

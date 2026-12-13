@@ -1,5 +1,6 @@
 const { app, BrowserWindow, ipcMain } = require('electron');
 const { join, resolve } = require('node:path');
+const { readFileSync, writeFileSync, renameSync } = require('node:fs');
 const { pathToFileURL } = require('node:url');
 
 const { createCaptureBridge } = require('./captureBridge.cjs');
@@ -14,13 +15,38 @@ async function createWindow() {
   const window = new BrowserWindow({
     title: 'TFT Replay', width: 1400, height: 900, minWidth: 1100, minHeight: 700,
     autoHideMenuBar: true, icon: join(root, 'frontend', 'assets', 'icon.ico'),
-    webPreferences: { contextIsolation: true, nodeIntegration: false, sandbox: true, preload: join(__dirname, 'preload.cjs') },
+    webPreferences: { backgroundThrottling: false, contextIsolation: true, nodeIntegration: false, sandbox: true, preload: join(__dirname, 'preload.cjs') },
   });
   const origin = `http://127.0.0.1:${server.address().port}`;
   window.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
   window.webContents.on('will-navigate', (event, url) => { if (new URL(url).origin !== origin) event.preventDefault(); });
-  ipcMain.handle('local-replay', async (event, method, args) => {
+  function assertLocalSender(event) {
     if (event.sender !== window.webContents || event.senderFrame !== window.webContents.mainFrame || new URL(event.senderFrame.url).origin !== origin) throw new Error('Forbidden');
+  }
+  const storageKeys = new Set(['tft-replay-language', 'tft-capture-options', 'tft-replay-compositions-v1']);
+  ipcMain.on('app-storage', (event, key, value) => {
+    try {
+      assertLocalSender(event);
+      if (!storageKeys.has(key)) throw new Error('Invalid storage key');
+      const file = join(app.getPath('userData'), key + '.json');
+      if (value === undefined) {
+        try { event.returnValue = { value: readFileSync(file, 'utf8') }; }
+        catch (error) {
+          if (error.code !== 'ENOENT') throw error;
+          event.returnValue = { value: null };
+        }
+        return;
+      }
+      if (typeof value !== 'string' || Buffer.byteLength(value) > 5 * 1024 * 1024) throw new Error('Invalid storage value');
+      writeFileSync(file + '.tmp', value, 'utf8');
+      renameSync(file + '.tmp', file);
+      event.returnValue = {};
+    } catch {
+      event.returnValue = { error: true };
+    }
+  });
+  ipcMain.handle('local-replay', async (event, method, args) => {
+    assertLocalSender(event);
     try { return { result: await capture.request(method, args) }; }
     catch (error) { return { error: error.message }; }
   });
